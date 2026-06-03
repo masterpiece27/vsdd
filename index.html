@@ -1,0 +1,112 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Player</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    position:relative;
+    width:100%;
+    max-width:420px;
+}
+
+iframe{
+    width:100%;
+    height:100vh;
+    border:none;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.88);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    z-index:10;
+}
+
+.count{
+    font-size:70px;
+    font-weight:bold;
+    color:#ff0033;
+    margin-bottom:20px;
+}
+
+.playBtn{
+    display:none;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:#ff0033;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<iframe id="videoFrame"
+src="https://videy.co/v/?id=A7lAWCn11">
+</iframe>
+
+<div class="overlay" id="overlay">
+    <div class="count" id="count">5</div>
+
+    <button class="playBtn" id="playBtn">
+        ▶ PLAY VIDEO
+    </button>
+</div>
+
+</div>
+
+<script>
+let time = 5;
+
+const count = document.getElementById("count");
+const playBtn = document.getElementById("playBtn");
+const overlay = document.getElementById("overlay");
+
+const timer = setInterval(() => {
+
+    time--;
+    count.innerHTML = time;
+
+    if(time <= 0){
+        clearInterval(timer);
+
+        count.style.display = "none";
+        playBtn.style.display = "block";
+    }
+
+},1000);
+
+playBtn.onclick = () => {
+    overlay.style.display = "none";
+};
+</script>
+
+</body>
+</html>
+```
